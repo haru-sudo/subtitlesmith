@@ -55,6 +55,7 @@ final class EditorController
                 static fn(array $c) => !\App\Repo\VideoLangs::has($videoId, $c['id'])
             )),
             // 焼き込み時に自動改行される1行の上限文字数（全角換算）。編集画面の警告に使う。
+            'videoEditorUrl'  => \App\VideoEditorLink::editorUrl(),
             'maxLineChars'    => self::maxLineChars($v),
             'minDisplaySec'   => \App\Subtitles::minDisplaySec(),
             'models'       => \App\Models::list(),

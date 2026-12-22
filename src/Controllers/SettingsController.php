@@ -25,6 +25,8 @@ final class SettingsController
             'refineOn'     => Settings::getBool('translate_refine', false),
             'cacheOn'      => Settings::getBool('prompt_cache', true),
             'saved'        => $request->input('saved') !== null,
+            'editorUrlError' => $request->input('editor_url_error') !== null,
+            'videoEditorUrl' => (string) Settings::get('video_editor_url', ''),
             'anthropicFromConfig' => self::onlyFromConfig('anthropic_api_key'),
             'openaiFromConfig'    => self::onlyFromConfig('openai_api_key'),
             // Gemini / OpenAI互換のAPIキー（キーのみ設定ページで管理、モデル/プリセットはアップロード画面）
@@ -109,7 +111,14 @@ final class SettingsController
         Settings::set('deepgram_keyterms', trim((string) $request->input('deepgram_keyterms', '')));
         Settings::set('deepgram_keyterm_glossary', (string) $request->input('deepgram_keyterm_glossary', '') !== '' ? '1' : '');
 
-        Response::redirect('/settings?saved=1');
+        // 動画編集ツールのアドレス（使えない形なら保存せず、画面で知らせる）
+        $editorUrl = trim((string) $request->input('video_editor_url', ''));
+        $editorUrlOk = $editorUrl === '' || \App\VideoEditorLink::normalizeUrl($editorUrl) !== '';
+        if ($editorUrlOk) {
+            Settings::set('video_editor_url', $editorUrl === '' ? '' : \App\VideoEditorLink::normalizeUrl($editorUrl));
+        }
+
+        Response::redirect('/settings?saved=1' . ($editorUrlOk ? '' : '&editor_url_error=1'));
     }
 
     /** DBに値が無く config.php のみで設定されているか */

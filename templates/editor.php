@@ -66,6 +66,12 @@ $initial = [
            download
            title="AIが生成した字幕（原文・機械翻訳・編集訳）をExcelで書き出します。翻訳の一括編集に使えます。"
            <?= !empty($segments) ? '' : 'hidden' ?>>字幕(Excel)を書き出し</a>
+        <?php if ($videoEditorUrl !== ''): ?>
+        <a class="btn" id="openInEditorBtn" target="_blank" rel="noopener"
+           href="<?= e(url('/videos/' . (int) $video['id'] . '/open-in-editor?lang=' . rawurlencode($targetLang))) ?>"
+           title="動画編集ツールを新しいタブで開き、この動画と表示中の言語の字幕を入れます"
+           <?= (!empty($segments) && !empty($video['file_path'])) ? '' : 'hidden' ?>>動画編集ツールで開く</a>
+        <?php endif; ?>
         <button class="btn" id="xlsxImportBtn"
                 title="Excel/CSVで編集した字幕を取り込みます。ID列で元の行に対応付けて更新し、ID空欄の行は追加します。"
                 <?= !empty($segments) ? '' : 'hidden' ?>>Excelから取込</button>

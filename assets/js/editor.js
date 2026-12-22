@@ -71,6 +71,8 @@
     if (vtt) vtt.href = BASE + '/videos/' + VIDEO_ID + '/subtitles.vtt?dl=1&lang=' + encodeURIComponent(code);
     var xlsx = document.getElementById('xlsxDlBtn');
     if (xlsx) xlsx.href = BASE + '/videos/' + VIDEO_ID + '/segments.xlsx?lang=' + encodeURIComponent(code);
+    var openEd = document.getElementById('openInEditorBtn');
+    if (openEd) openEd.href = BASE + '/videos/' + VIDEO_ID + '/open-in-editor?lang=' + encodeURIComponent(code);
     var tabs = document.getElementById('langTabs');
     if (tabs) {
       tabs.dataset.current = code;
@@ -686,7 +688,7 @@
     var srcDl = document.getElementById('sourceDlBtn');
     if (srcDl) srcDl.hidden = false;
     if (segments && segments.length) {
-      ['xlsxDlBtn', 'xlsxImportBtn', 'xlsxReplaceWrap'].forEach(function (id) {
+      ['openInEditorBtn', 'xlsxDlBtn', 'xlsxImportBtn', 'xlsxReplaceWrap'].forEach(function (id) {
         var el = document.getElementById(id);
         if (el) el.hidden = false;
       });
@@ -895,6 +897,25 @@
         startPoll();
       })
       .catch(function () { resetExportButton(); pendingDownload = false; });
+  }
+  // ---- 動画編集ツールで開く ----
+  // 未保存の編集があるときは、保存してから開く（直した字幕がそのまま渡るように）
+  var openInEditorBtn = document.getElementById('openInEditorBtn');
+  if (openInEditorBtn) {
+    openInEditorBtn.addEventListener('click', function (e) {
+      if (!pendingSave()) return; // そのままリンクとして新しいタブで開く
+      e.preventDefault();
+      var tab = window.open('', '_blank'); // 押した瞬間に開かないとブラウザに止められる
+      saveAllDirty().then(function () {
+        if (dirtyRows().length) { // 保存できなかった行が残った
+          if (tab) tab.close();
+          flashIndicator('保存できない行があるため、開くのを止めました', 5000);
+          return;
+        }
+        if (tab) { tab.opener = null; tab.location.href = openInEditorBtn.href; }
+        else { window.location.href = openInEditorBtn.href; }
+      }).catch(function () { if (tab) tab.close(); });
+    });
   }
   if (exportBtn) {
     exportBtn.addEventListener('click', function () {
