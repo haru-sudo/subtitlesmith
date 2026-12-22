@@ -39,6 +39,11 @@ return [
     //   例: 'ja', 'en', 'zh-Hans'
     'description_lang' => '',
 
+    // ---- 動画編集ツール ----
+    // 動画編集ツール（OpenReel Video 日本語版）のアドレス。例: 'https://example.com/openreelvideo/'
+    //   入れると字幕の編集画面に「動画編集ツールで開く」ボタンが出ます。設定ページからも入れられます（そちらが優先）。
+    'video_editor_url' => '',
+
     // ---- 認証 ----
     // セッション用のランダム文字列（任意の長い文字列）
     'app_secret' => 'change-this-to-a-long-random-string',

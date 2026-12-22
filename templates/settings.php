@@ -171,5 +171,19 @@
             精度には影響しません。基本はONのままで構いません。</p>
     </section>
 
+    <section class="settings-section">
+        <h2>動画編集ツール</h2>
+        <?php if (!empty($editorUrlError)): ?>
+            <p class="alert">動画編集ツールのアドレスは https:// から始まる形で入れてください。前の値のままにしました。</p>
+        <?php endif; ?>
+        <label>動画編集ツールのアドレス
+            <input type="url" name="video_editor_url" placeholder="https://example.com/openreelvideo/"
+                   value="<?= e($videoEditorUrl) ?>">
+        </label>
+        <p class="muted setting-hint">入れておくと、字幕の編集画面に「動画編集ツールで開く」ボタンが出ます。
+            押すと編集ツールが新しいタブで開き、その動画とできあがった字幕が入った状態になります。
+            動画と字幕を読めるのは、ここに入れたサイトを開いた人が、ボタンを押してから6時間だけです。空にするとボタンは出ません。</p>
+    </section>
+
     <div><button type="submit" class="btn primary">設定を保存</button></div>
 </form>

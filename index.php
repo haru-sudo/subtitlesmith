@@ -103,6 +103,15 @@ $router->get('/videos/{id}/subtitles.vtt', [$media, 'vtt']);
 $router->get('/videos/{id}/source/download', [$media, 'source']); // 字幕なしの元動画
 $router->get('/videos/{id}/download', [$media, 'download']);  // 焼き込み済みMP4
 
+// ---- 動画編集ツールへの受け渡し ----
+$handover = new \App\Controllers\VideoEditorController();
+$router->get('/videos/{id}/open-in-editor', [$handover, 'open']);                  // ボタン（ログインが必要）
+// 編集ツールが別のサイトから読みに来る番地。ログインの代わりに、期限つきの受け渡し券で確かめる
+$router->get('/handover/{ticket}', [$handover, 'info'], auth: false);
+$router->get('/handover/{ticket}/video', [$handover, 'video'], auth: false);
+$router->add('OPTIONS', '/handover/{ticket}', [$handover, 'preflight'], false);
+$router->add('OPTIONS', '/handover/{ticket}/video', [$handover, 'preflight'], false);
+
 // ---- 字幕の Excel 書き出し / 取り込み ----
 $segio = new SegmentIoController();
 $router->get('/videos/{id}/segments.xlsx', [$segio, 'exportXlsx']);   // AI字幕をExcelで書き出し

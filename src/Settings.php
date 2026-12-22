@@ -35,6 +35,9 @@ final class Settings
         'openai_compat_base_url',  // プリセットが custom のときのみ使う任意指定
         'openai_compat_api_key',
         'openai_compat_model',     // 例 llama-3.3-70b-versatile
+        // 動画編集ツールへの受け渡し（App\VideoEditorLink）
+        'video_editor_url',        // 編集ツールのアドレス（空=ボタンを出さない）
+        'video_editor_link_key',   // 受け渡し券の署名の鍵（自動で作る。画面には出さない）
     ];
 
     /** @var array<string,string>|null */

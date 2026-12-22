@@ -160,7 +160,8 @@ a:hover { text-decoration: underline; }
     margin-bottom: 1rem; flex-wrap: wrap;
 }
 .editor-head-left { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
-.editor-head-right { display: flex; align-items: center; gap: .6rem; }
+.editor-head-right { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .6rem; }
+.editor-head-right .btn { white-space: nowrap; }
 .back-link { font-size: .85rem; }
 .editor-title { margin: 0; font-size: 1.2rem; }
 .save-indicator { min-width: 6em; text-align: right; }

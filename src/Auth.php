@@ -37,6 +37,12 @@ final class Auth
         return $proto === 'https';
     }
 
+    /** このサイト自身の番地（スキーム + ホスト。https://example.com） */
+    public static function origin(): string
+    {
+        return (self::isHttps() ? 'https' : 'http') . '://' . (string) ($_SERVER['HTTP_HOST'] ?? 'localhost');
+    }
+
     /**
      * 状態を変えるリクエスト（POST/PUT/DELETE など）が同じサイトから来たかを確認する（CSRF 対策）。
      * ブラウザが付ける Origin（無ければ Referer）のホストが、このサーバーのホストと一致するときだけ許可する。
