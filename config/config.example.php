@@ -104,8 +104,8 @@ return [
     'openai_api_key'    => '', // sk-...
 
     // 翻訳モデルの既定値（設定ページの「既定の翻訳モデル」で上書き可能）。
-    //   claude-opus-5-5
-    'translate_model' => 'claude-opus-5-5',
+    //   claude-opus-5-6
+    'translate_model' => 'claude-opus-5-6',
     // 文字起こしエンジン（設定ページで上書き可能）。
     //   deepgram-nova-3（既定・$0.0043/分・時刻つき）
     //   / whisper-1（$0.006/分・セグメント時刻つき）/ local-whisper（サーバー実行・コスト0）

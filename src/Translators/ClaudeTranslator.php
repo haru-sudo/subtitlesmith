@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Translators;
 
+use App\App;
 use App\Clients\ClaudeClient;
 use App\Models;
 use App\Settings;
@@ -14,6 +15,9 @@ use App\Settings;
  */
 final class ClaudeTranslator implements TranslatorInterface
 {
+    /** 思考トークンもmax_tokensに数えられるため、訳文の予算に上乗せする余裕 */
+    private const THINKING_HEADROOM = 8000;
+
     private ClaudeClient $client;
 
     public function __construct()
@@ -40,7 +44,7 @@ final class ClaudeTranslator implements TranslatorInterface
         }
 
         $params = [
-            'max_tokens' => $maxTokens,
+            'max_tokens' => $maxTokens + self::THINKING_HEADROOM,
             'system'     => [$sysBlock],
             'messages'   => [[
                 'role'    => 'user',
@@ -56,6 +60,13 @@ final class ClaudeTranslator implements TranslatorInterface
         }
 
         $resp = $this->client->message($params);
+        // end_turn 以外（schema_enforcement_failed / refusal / max_tokens 等）は出力が
+        // スキーマどおりとは限らないので捨てる。未訳分は呼び出し側が分割して取り直す。
+        $stop = (string) ($resp['stop_reason'] ?? '');
+        if ($stop !== 'end_turn') {
+            App::log("Claudeの翻訳応答を破棄: stop_reason={$stop}", 'translate');
+            return [];
+        }
         $text = ClaudeClient::textFrom($resp);
         $data = json_decode($text, true);
         return is_array($data) ? $data : [];

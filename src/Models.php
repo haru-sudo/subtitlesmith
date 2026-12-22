@@ -10,6 +10,11 @@ namespace App;
  */
 final class Models
 {
+    /** 選択肢から外した旧モデルの表示名（過去に翻訳した動画のバッジ表示用） */
+    private const PAST_NAMES = [
+        'claude-opus-5-5' => 'Claude Opus 5.5',
+    ];
+
     /**
      * @return array<int,array{
      *   id:string, name:string, in:float, out:float,
@@ -20,9 +25,9 @@ final class Models
     {
         return [
             [
-                'id' => 'claude-opus-5-5',
-                'name' => 'Claude Opus 5.5',
-                'in' => 5.0, 'out' => 25.0,
+                'id' => 'claude-opus-5-6',
+                'name' => 'Claude Opus 5.6',
+                'in' => 4.0, 'out' => 20.0,
                 'quality' => '最高', 'speed' => '標準',
                 'recommended' => true,
                 'note' => '最新の最上位モデル。難しい専門表現・長い文脈に最も強い。',
@@ -30,14 +35,14 @@ final class Models
         ];
     }
 
-    /** 既定モデルID（設定があればそれ、無ければOpus 5.5） */
+    /** 既定モデルID（設定があればそれ、無ければOpus 5.6） */
     public static function default(): string
     {
         $fromSettings = (string) Settings::get('translate_model', '');
         if ($fromSettings !== '' && self::isValid($fromSettings)) {
             return $fromSettings;
         }
-        return 'claude-opus-5-5';
+        return 'claude-opus-5-6';
     }
 
     public static function isValid(string $id): bool
@@ -58,6 +63,6 @@ final class Models
                 return $m['name'];
             }
         }
-        return $id;
+        return self::PAST_NAMES[$id] ?? $id;
     }
 }

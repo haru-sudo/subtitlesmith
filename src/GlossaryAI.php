@@ -154,7 +154,7 @@ SYS;
             $resp = $client->message([
                 'system'     => $system,
                 'messages'   => [['role' => 'user', 'content' => $user]],
-                'max_tokens' => 4000,
+                'max_tokens' => 12000, // 思考トークン込みの上限
             ]);
             $json = Clients\ClaudeClient::textFrom($resp);
         } catch (\Throwable $e) {
